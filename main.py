@@ -7,7 +7,7 @@ DELAY = 0.02
 
 TOPICS = {
     "exit": ["вихід", "стоп", "чао какао", "бай бай"],
-    "help": ["допоможи", "help", "що вмієш", "покажи свою майстерність"],
+    "help": ["допомога", "help", "що вмієш", "покажи свою майстерність"],
     "greetings": ["привіт", "вітаю", "здоров", "ку"],
     "time": ["яка година підскажи", "час", "яка дата сьогодні", "скільки часу"],
     "joke": ["жарт", "пожартуй", "пожартуй дуже смішно", "розсміши"],
@@ -15,7 +15,7 @@ TOPICS = {
     "weather": ["погода", "дощ", "сонце", "вітер"],
 }
 
-STYLE = "смішний"
+
 
 GREETINGS = {
     "бадьорий": ["Привіт! Ну що почнемо?", "Вітаю! Вперед до діла!"],
@@ -35,7 +35,7 @@ QUOTES = [
 
 WEATHER = ["Сонячно,+ 21","Хмарно, + 15", "Дощ, +13"]
 
-MOOD = random.choice (list(GREETINGS))
+MOOD = random.choice(list(GREETINGS))
 
 def say(text):
     print(f"{NAME}: ", end="")
@@ -57,47 +57,43 @@ def do_greetings():
 def do_time():
     return "Зараз " + datetime.now().strftime("%H:%M")
 
-print (do_greetings)
-print (do_time)
-# def get_response(user_text):
-#     text = user_text.lower()
-#
-#     if "привіт друже" in text:
-#         return random.choice(GREETINGS)
-#     if "шо ти голова?" in text:
-#         return "Займаюся важливими справами. А в тебе як?"
-#     if "мотивуй мене" in text:
-#         return random.choice(MOTIVATION)
-#     if "розсміши мене" in text:
-#         return random.choice(JOKES)
-#     return "такої фігні я ше не чув,але завдяки твоїм тупим словам я щось вивчу!"
-#
-#
-# def main():
-#     print(f"{NAME}: Привіт! Я твій {STYLE} помічник.")
-#     print("(напиши «вихід», щоб завершити)")
-#     while True:
-#         user_text = input("Ти: ").lower()
-#
-#         if user_text == "Вихід":
-#             print(f"{NAME} :Бувай друже!")
-#             break
-#         print(f"{NAME}: {get_response(user_text)}")
-#
-#
-# if __name__ == "__main__":
-#     main()
-#
-#
-# #end
-#
-#
-# print(f"{NAME}: Привіт! Я твій {STYLE} помічник.")
-# print("(напиши «вихід», щоб завершити)")
-#
-# while True:
-#     user_text = input("Ти: ").lower()
-#
-#     if user_text == "Вихід":
-#         print(f"{NAME} :Бувай друже!")
-#         break
+def do_joke():
+    return random.choice(JOKES)
+
+def do_quote():
+    return random.choice(QUOTES)
+
+def do_weather():
+    return "Навчальний прогноз: " + random.choice(WEATHER)
+
+def do_help():
+    return "Вмію: привіт, час, погода, жарт, цитата, вихід."
+
+ACTIONS = {
+    "greeting": do_greetings,
+    "time": do_time,
+    "joke": do_joke,
+    "quote": do_quote,
+    "weather": do_weather,
+    "help": do_help,
+}
+
+def main():
+    say(f"Привіт,Я {NAME}, Настрій дня {MOOD}.")
+    say("Напиши <<допомога>>, щоб побачити команди.")
+    while True:
+        user_text = input("Ти :")
+        topic = analyze(user_text)
+        if topic == "exit":
+            say("До зустрічі!")
+            break
+        action = ACTIONS.get(topic)
+        if action:
+            say(action())
+        else:
+            say("Цього я ще на навчився. Напиши <<допомога>>.")
+
+if __name__ == "__main__":
+     main()
+
+
